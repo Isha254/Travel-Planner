@@ -13,11 +13,20 @@ import { getBudgetPercentage } from '@/utils/budget';
 /**
  * Budget summary card with spend progress.
  */
-export default function BudgetCard({ total = 0, spent = 0, remaining = 0 }) {
+export default function BudgetCard({ total = 0, spent = 0, remaining = 0, interactive = false }) {
   const percentage = getBudgetPercentage(spent, total);
 
   return (
-    <GlassCard hover={false} sx={{ height: '100%' }}>
+    <GlassCard
+      hover={interactive}
+      sx={{
+        height: '100%',
+        transition: 'transform 0.25s ease, box-shadow 0.25s ease',
+        ...(interactive && {
+          '&:hover': { transform: 'translateY(-4px)', boxShadow: 6 },
+        }),
+      }}
+    >
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
         <Typography variant="h6" fontWeight={700}>
           Budget Summary

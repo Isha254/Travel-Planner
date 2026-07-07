@@ -7,7 +7,7 @@ const LOCALE_MAP = {
 };
 
 let activeSettings = {
-  currency: 'USD',
+  currency: 'INR',
   language: 'en',
 };
 

@@ -40,7 +40,7 @@ export default function SetBudgetDialog({ open, currentTotal = 0, onClose, onSav
               min: { value: 1, message: 'Budget must be at least $1' },
               valueAsNumber: true,
             })}
-            label="Total Budget (USD)"
+            label="Total Budget (INR)"
             type="number"
             fullWidth
             autoFocus

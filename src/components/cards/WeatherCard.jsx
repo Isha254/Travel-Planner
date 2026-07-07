@@ -13,7 +13,7 @@ import { formatTemperature, formatHumidity, formatWind, getWeatherIcon } from '@
 /**
  * Current weather card for dashboard.
  */
-export default function WeatherCard({ weather }) {
+export default function WeatherCard({ weather, interactive = false }) {
   if (!weather) {
     return (
       <GlassCard hover={false} sx={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -23,7 +23,16 @@ export default function WeatherCard({ weather }) {
   }
 
   return (
-    <GlassCard hover={false} sx={{ height: '100%' }}>
+    <GlassCard
+      hover={interactive}
+      sx={{
+        height: '100%',
+        transition: 'transform 0.25s ease, box-shadow 0.25s ease',
+        ...(interactive && {
+          '&:hover': { transform: 'translateY(-4px)', boxShadow: 6 },
+        }),
+      }}
+    >
       <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 2 }}>
         <Box>
           <Typography variant="h6" fontWeight={700}>

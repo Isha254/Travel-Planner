@@ -2,11 +2,11 @@
  * Default user profile mock data.
  */
 export const mockUser = {
-  name: 'Alex Morgan',
-  email: 'alex.morgan@email.com',
+  name: 'Isha',
+  email: 'isha@gmail.com',
   avatar: null,
-  phone: '+1 (555) 234-5678',
-  location: 'San Francisco, CA',
+  phone: '+91 9876543210',
+  location: 'Ahmedabad, Gujarat, India',
   bio: 'Passionate traveler exploring 30+ countries. Adventure seeker and food enthusiast.',
   memberSince: '2024-03-15',
   tripsCompleted: 12,
@@ -19,7 +19,7 @@ export const mockUser = {
 export const mockSettings = {
   mode: 'light',
   notifications: true,
-  currency: 'USD',
+  currency: 'INR',
   language: 'en',
 };
 

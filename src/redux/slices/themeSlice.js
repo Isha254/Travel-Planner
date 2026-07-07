@@ -5,7 +5,7 @@ import { fetchSettings, saveSettings } from '@/redux/thunks/themeThunks';
 const initialState = {
   mode: 'light',
   notifications: true,
-  currency: 'USD',
+  currency: 'INR',
   language: 'en',
   hydrated: false,
 };

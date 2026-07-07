@@ -93,7 +93,7 @@ export default function ExpenseForm({
                   min: { value: 0.01, message: 'Amount must be greater than 0' },
                   valueAsNumber: true,
                 })}
-                label="Amount (USD)"
+                label="Amount (INR)"
                 type="number"
                 fullWidth
                 error={Boolean(errors.amount)}

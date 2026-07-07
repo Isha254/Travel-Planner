@@ -71,7 +71,7 @@ export default function Chart({
   return (
     <Box>
       {title && (
-        <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 1 }}>
+        <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
           {title}
         </Typography>
       )}

@@ -1,6 +1,6 @@
-import { createContext, useContext, useState, useCallback, useMemo } from 'react';
+import { createContext, useContext, useState, useCallback, useMemo, useEffect } from 'react';
 import useMediaQuery from '@/hooks/useMediaQuery';
-import { MOBILE_BREAKPOINT } from '@/layouts/constants';
+import { MOBILE_BREAKPOINT, SIDEBAR_WIDTH, COLLAPSED_SIDEBAR_WIDTH } from '@/layouts/constants';
 
 const LayoutContext = createContext(null);
 
@@ -17,12 +17,18 @@ export function LayoutProvider({ children }) {
   const toggleSidebar = useCallback(() => setMobileOpen((prev) => !prev), []);
   const toggleCollapsed = useCallback(() => setCollapsed((prev) => !prev), []);
 
+  useEffect(() => {
+    if (!isMobile) {
+      setMobileOpen(false);
+    }
+  }, [isMobile]);
+
   const value = useMemo(
     () => ({
       isMobile,
       mobileOpen,
       collapsed,
-      sidebarWidth: collapsed ? 72 : 260,
+      sidebarWidth: collapsed && !isMobile ? COLLAPSED_SIDEBAR_WIDTH : SIDEBAR_WIDTH,
       openSidebar,
       closeSidebar,
       toggleSidebar,

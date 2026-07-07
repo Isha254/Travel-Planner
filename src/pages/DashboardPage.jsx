@@ -1,6 +1,5 @@
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
 import { useAppSelector } from '@/redux';
 import {
   selectUpcomingTrips,
@@ -19,6 +18,8 @@ import {
   UpcomingTripsSection,
   FavoritePlacesSection,
   TravelCalendar,
+  DashboardStats,
+  DashboardSectionHeader,
 } from '@/components/dashboard';
 import { WeatherCard, BudgetCard } from '@/components/cards';
 import { Chart } from '@/components/charts';
@@ -50,23 +51,40 @@ export default function DashboardPage() {
       </MotionSection>
 
       <MotionSection>
+        <Box sx={{ mb: 3 }}>
+          <DashboardStats
+            tripCount={upcomingTrips.length}
+            remainingBudget={remainingBudget}
+            favoritesCount={favorites.length}
+            countriesCount={profile.countriesVisited ?? uniqueCountries}
+          />
+        </Box>
+      </MotionSection>
+
+      <MotionSection>
         <Box sx={{ mb: 4 }}>
-          <Typography variant="subtitle2" color="text.primary" fontWeight={600} sx={{ mb: 1.5, opacity: 0.9 }}>
-            Quick Actions
-          </Typography>
+          <DashboardSectionHeader
+            title="Quick Actions"
+            subtitle="Jump into planning, budgets, and more"
+          />
           <QuickActions />
         </Box>
       </MotionSection>
 
       <MotionSection>
         <Grid container spacing={3} sx={{ mb: 4 }}>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <WeatherCard weather={weather} />
+          <Grid size={{ xs: 12, lg: 5 }}>
+            <WeatherCard weather={weather} interactive />
           </Grid>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <BudgetCard total={totalBudget} spent={totalSpent} remaining={remainingBudget} />
+          <Grid size={{ xs: 12, sm: 6, lg: 4 }}>
+            <BudgetCard
+              total={totalBudget}
+              spent={totalSpent}
+              remaining={remainingBudget}
+              interactive
+            />
           </Grid>
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
             <TravelCalendar trips={allTrips} />
           </Grid>
         </Grid>
@@ -79,21 +97,34 @@ export default function DashboardPage() {
       </MotionSection>
 
       <MotionSection>
+        <Box sx={{ mb: 2 }}>
+          <DashboardSectionHeader
+            title="Spending Insights"
+            subtitle="Where your travel budget goes"
+          />
+        </Box>
         <Grid container spacing={3} sx={{ mb: 4 }}>
           <Grid size={{ xs: 12, md: 7 }}>
-            <GlassCard hover={false}>
-              <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
-                Expense Breakdown
-              </Typography>
-              <Chart type="pie" data={expensesByCategory} height={280} />
+            <GlassCard
+              hover
+              sx={{
+                transition: 'transform 0.25s ease, box-shadow 0.25s ease',
+                '&:hover': { transform: 'translateY(-4px)' },
+              }}
+            >
+              <Chart type="pie" data={expensesByCategory} height={280} title="Expense Breakdown" />
             </GlassCard>
           </Grid>
           <Grid size={{ xs: 12, md: 5 }}>
-            <GlassCard hover={false} sx={{ height: '100%' }}>
-              <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
-                Spending by Category
-              </Typography>
-              <Chart type="bar" data={expensesByCategory} height={280} />
+            <GlassCard
+              hover
+              sx={{
+                height: '100%',
+                transition: 'transform 0.25s ease, box-shadow 0.25s ease',
+                '&:hover': { transform: 'translateY(-4px)' },
+              }}
+            >
+              <Chart type="bar" data={expensesByCategory} height={280} title="By Category" />
             </GlassCard>
           </Grid>
         </Grid>
